@@ -1124,6 +1124,7 @@
     .hero-deadline { margin-top:18px; font-size:0.9rem; color:#ffd27a; font-weight:700; }
     .event-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:8px; }
     .event-box { background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:30px; }
+    .event-box-wide { grid-column:1 / -1; }
     .event-box h3 { font-size:1.05rem; font-weight:900; margin-bottom:18px; display:flex; align-items:center; gap:10px; }
     .event-box h3 i { color:var(--accent-start); }
     .event-dl { display:grid; grid-template-columns:7em 1fr; gap:12px 16px; font-size:0.92rem; }
@@ -1173,17 +1174,46 @@
     .hud-hit .hud-hp { background:#fff; }
     .hud-timer { min-width:54px; text-align:center; font-weight:900; font-size:1.45rem; line-height:1; font-variant-numeric:tabular-nums; color:#fff; padding:3px 8px; border:2px solid #f0f0f0; background:#000; }
     .hud-timer small { display:block; font-size:0.55rem; color:var(--text-secondary); margin-top:2px; letter-spacing:0.05em; }
-    .ko { position:fixed; inset:0; z-index:300; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; opacity:0; }
-    .ko.show { animation:koFlash 2.2s ease forwards; }
-    .ko b { font-size:clamp(5rem,18vw,12rem); font-weight:900; font-style:italic; color:#ffd200; -webkit-text-stroke:4px #b30000; letter-spacing:0.02em; line-height:1; }
-    .ko span { margin-top:10px; font-size:clamp(1rem,3vw,1.5rem); font-weight:900; color:#fff; background:#000; padding:6px 16px; }
-    @keyframes koFlash { 0%{opacity:0; transform:scale(1.6);} 12%{opacity:1; transform:scale(1);} 80%{opacity:1;} 100%{opacity:0;} }
+    .ko { position:fixed; inset:0; z-index:300; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; visibility:hidden; overflow:hidden; }
+    .ko.show { visibility:visible; animation:koOut .5s ease 2.9s forwards; }
+    .ko-flash { position:absolute; inset:0; background:#fff; opacity:0; }
+    .ko.show .ko-flash { animation:koWhite .45s ease-out forwards; }
+    .ko-dim { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(70,0,0,.86) 0%, rgba(0,0,0,.93) 70%); opacity:0; }
+    .ko.show .ko-dim { animation:koFade .25s ease .05s forwards; }
+    .ko-lines { position:absolute; left:50%; top:50%; width:260vmax; height:260vmax; margin:-130vmax 0 0 -130vmax; opacity:0;
+      background:repeating-conic-gradient(from 0deg, rgba(255,210,0,.0) 0deg 4deg, rgba(255,210,0,.28) 4deg 5deg, rgba(255,255,255,0) 5deg 9deg, rgba(255,255,255,.18) 9deg 9.6deg);
+      -webkit-mask:radial-gradient(circle, transparent 0 9%, #000 30%); mask:radial-gradient(circle, transparent 0 9%, #000 30%); }
+    .ko.show .ko-lines { animation:koFade .2s ease .1s forwards, koSpin 3.2s linear .1s; }
+    .ko-word { position:relative; display:flex; align-items:baseline; gap:0.02em; }
+    .ko-word span { display:inline-block; font-size:clamp(7.5rem,27vw,21rem); font-weight:900; font-style:italic; line-height:.9; letter-spacing:-0.02em;
+      background:linear-gradient(180deg,#fffbe0 0%,#ffe35a 38%,#ffb800 62%,#ff7a00 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+      -webkit-text-stroke:0.035em #8a0000; filter:drop-shadow(0 0.04em 0 #3a0000) drop-shadow(0 0 0.12em rgba(255,120,0,.65));
+      opacity:0; transform:scale(3.2) rotate(-8deg); }
+    .ko.show .ko-word span { animation:koSlam .28s cubic-bezier(.2,1.6,.4,1) forwards; }
+    .ko.show .ko-word span:nth-child(1){ animation-delay:.12s; }
+    .ko.show .ko-word span:nth-child(2){ animation-delay:.24s; }
+    .ko.show .ko-word span:nth-child(3){ animation-delay:.36s; }
+    .ko.show .ko-word span:nth-child(4){ animation-delay:.48s; }
+    .ko.show .ko-word { animation:koShake .45s linear .14s, koShake .35s linear .5s; }
+    .ko-band { position:relative; margin-top:clamp(10px,2vw,24px); padding:clamp(8px,1.4vw,14px) clamp(28px,6vw,70px); background:#c40000; transform:skewX(-14deg) translateX(-120vw); box-shadow:0 0 0 4px #000, 0 0 0 7px #ffd200; }
+    .ko-band b { display:block; transform:skewX(14deg); font-size:clamp(1.3rem,4.4vw,3rem); font-weight:900; color:#fff; letter-spacing:0.04em; white-space:nowrap; text-shadow:0 3px 0 #500; }
+    .ko.show .ko-band { animation:koBand .45s cubic-bezier(.2,1.2,.4,1) .75s forwards; }
+    .ko-sub { position:relative; margin-top:clamp(12px,2vw,22px); font-size:clamp(1rem,2.6vw,1.7rem); font-weight:900; color:#7dffb0; letter-spacing:0.08em; opacity:0; text-shadow:0 2px 8px #000; }
+    .ko.show .ko-sub { animation:koFade .3s ease 1.25s forwards; }
+    @keyframes koWhite { 0%{opacity:.95;} 100%{opacity:0;} }
+    @keyframes koFade { to{opacity:1;} }
+    @keyframes koOut { to{opacity:0; visibility:hidden;} }
+    @keyframes koSpin { to{ transform:rotate(25deg);} }
+    @keyframes koSlam { 0%{opacity:0; transform:scale(3.2) rotate(-8deg);} 70%{opacity:1; transform:scale(.92) rotate(1deg);} 100%{opacity:1; transform:scale(1) rotate(0);} }
+    @keyframes koShake { 0%,100%{transform:translate(0,0);} 15%{transform:translate(-14px,8px);} 30%{transform:translate(12px,-10px);} 45%{transform:translate(-9px,-6px);} 60%{transform:translate(8px,7px);} 80%{transform:translate(-4px,3px);} }
+    @keyframes koBand { to{ transform:skewX(-14deg) translateX(0);} }
+    body.ko-hit::after { content:""; position:fixed; inset:0; z-index:299; pointer-events:none; box-shadow:inset 0 0 0 6px rgba(255,40,40,.7); animation:koFade .1s reverse forwards; }
     .countdown { margin:22px auto 0; display:inline-flex; align-items:baseline; gap:10px; padding:10px 18px; background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.2); border-radius:6px; }
     .countdown-label { font-size:0.85rem; color:var(--text-secondary); font-weight:700; }
     .countdown-num { font-size:1.7rem; font-weight:900; font-variant-numeric:tabular-nums; color:#fff; letter-spacing:0.02em; }
     .countdown-num em { font-style:normal; font-size:0.9rem; color:var(--accent-start); margin:0 4px 0 2px; }
     @media (max-width: 700px) { .hud { gap:8px; padding:4px 0 7px; } .hud-name { font-size:0.6rem; } .hud-long { display:none; } .hud-short { display:inline; } .hud-timer { font-size:1.15rem; min-width:44px; } }
-    @media (prefers-reduced-motion: reduce) { .ko.show { animation:none; opacity:1; transition:opacity .3s; } .hud-dmg, .hud-hp { transition:none; } }
+    @media (prefers-reduced-motion: reduce) { .ko.show, .ko.show * { animation-duration:.01s !important; animation-delay:0s !important; } .ko.show .ko-word span { opacity:1; transform:none; } .ko.show .ko-band { transform:skewX(-14deg); } .ko.show .ko-sub, .ko.show .ko-dim { opacity:1; } .hud-dmg, .hud-hp { transition:none; } }
   </style>
 </head>
 <body>
@@ -1214,7 +1244,12 @@
     </div>
   </div>
 </nav>
-<div class="ko" id="ko" aria-hidden="true"><b>K.O.</b><span>工場の古いイメージを撃破！</span></div>
+<div class="ko" id="ko" aria-hidden="true">
+  <div class="ko-flash"></div><div class="ko-dim"></div><div class="ko-lines"></div>
+  <div class="ko-word"><span>K</span><span>.</span><span>O</span><span>.</span></div>
+  <div class="ko-band"><b>工場の古いイメージを撃破！</b></div>
+  <p class="ko-sub">WINNER：学生プレイヤー</p>
+</div>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#event" onclick="closeMobileMenu()">第四弾 開催概要</a>
   <a href="#about" onclick="closeMobileMenu()">大会について</a>
@@ -1239,6 +1274,8 @@
         <span class="hero-event-chip"><i class="fa-solid fa-calendar"></i>第四弾 2026年12月19日（土）</span>
         <span class="hero-event-chip"><i class="fa-solid fa-location-dot"></i>テック長沢 本社工場（柏崎市）</span>
         <span class="hero-event-chip"><i class="fa-solid fa-yen-sign"></i>参加費無料</span>
+        <span class="hero-event-chip"><i class="fa-solid fa-puzzle-piece"></i>ぷよぷよ体験コーナー</span>
+        <span class="hero-event-chip"><i class="fa-solid fa-truck"></i>キッチンカー出店</span>
       </div>
       <div><div class="countdown" role="timer" aria-live="off"><span class="countdown-label">開幕まで</span><span class="countdown-num" id="cdMain">--</span></div></div>
       <p class="hero-deadline"><i class="fa-solid fa-bell"></i>&nbsp;エントリー受付は 12月17日（木）まで延長中！<span id="cdEntry"></span></p>
@@ -1301,11 +1338,24 @@
 
       <div class="event-box fade-in fade-in-delay-1">
         <h3><i class="fa-solid fa-children"></i>ぷよぷよ体験コーナー</h3>
-        <p style="font-size:0.92rem;line-height:1.9;color:var(--text-primary);">
+        <p style="font-size:0.92rem;line-height:1.9;color:var(--text-primary);margin-bottom:16px;">
           会場では「ぷよぷよeスポーツ」の体験コーナーも開催！<br />
-          小学生から遊べて、途中で8人ほどのミニトーナメントも予定しています。
+          スト6に出ない人や、ご家族・お子さんも気軽に遊べます。
         </p>
-        <p class="event-note">※小学生以上が対象です。小学生は保護者の方とご一緒にご来場ください。</p>
+        <dl class="event-dl">
+          <dt>対象</dt><dd>小学生以上（小学生は保護者の方とご一緒に）</dd>
+          <dt>参加費</dt><dd>無料</dd>
+          <dt>申し込み</dt><dd>不要（当日、会場で受付）</dd>
+          <dt>ミニ大会</dt><dd>途中で8人ほどのミニトーナメントを開催予定</dd>
+        </dl>
+      </div>
+
+      <div class="event-box event-box-wide fade-in">
+        <h3><i class="fa-solid fa-truck"></i>キッチンカーが来ます</h3>
+        <p style="font-size:0.92rem;line-height:1.9;color:var(--text-primary);">
+          当日は会場にキッチンカーが出店します。予選の合間の腹ごしらえや、観戦のおともにどうぞ。<br />
+          参加者・観戦の方、どなたでもご利用いただけます。
+        </p>
       </div>
     </div>
 
@@ -1557,8 +1607,8 @@
     if (pct > lastPct) lastPct = pct;
     if (!koDone && prog > 0.985) {
       koDone = true;
-      ko.classList.add('show');
-      setTimeout(() => { if (reduceMotion) ko.classList.remove('show'); }, 1600);
+      ko.classList.remove('show'); void ko.offsetWidth; ko.classList.add('show');
+      setTimeout(() => ko.classList.remove('show'), 3500);
     }
   }
   window.addEventListener('scroll', onScrollHud, { passive: true });
