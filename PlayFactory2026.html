@@ -1146,6 +1146,14 @@
     .sponsor-special { grid-column:1 / -1; font-size:1.05rem; color:var(--text-primary); border-color:rgba(255,107,0,0.5); }
     .sponsor-slot.sponsor-name { text-transform:none; letter-spacing:0.02em; color:var(--text-primary); font-weight:700; font-size:0.92rem; text-align:center; line-height:1.5; padding:0 10px; }
     .sponsor-label { font-size:0.7rem; color:var(--accent-start); letter-spacing:0.1em; display:block; margin-bottom:4px; }
+    .sponsor-logo { background:#fff; border-radius:12px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px 18px; transition:transform .2s; }
+    .sponsor-logo:hover { transform:translateY(-3px); }
+    .sponsor-logo img { max-width:100%; max-height:84px; object-fit:contain; display:block; }
+    .sponsor-logo.sponsor-special { grid-column:1 / -1; height:150px; }
+    .sponsor-logo.sponsor-special img { max-height:80px; max-width:min(520px,90%); }
+    .sponsor-logo .sponsor-label { color:#cc4a00; }
+    @media (max-width: 480px) { .sponsor-logo { height:90px; padding:10px; } .sponsor-logo img { max-height:62px; } .sponsor-logo.sponsor-special { height:120px; } }
+    @media (max-width: 900px)
     @media (max-width: 900px) { .event-grid { grid-template-columns:1fr; } }
     @media (max-width: 480px) { .event-box { padding:22px; } .event-dl { grid-template-columns:5.5em 1fr; } }
   </style>
@@ -1345,18 +1353,18 @@
     <h2 class="section-title fade-in">スポンサー一覧</h2>
     <div class="section-divider fade-in"></div>
     <div class="sponsor-grid">
-      <div class="sponsor-slot sponsor-name sponsor-special fade-in"><span><span class="sponsor-label">特別協賛・会場提供</span>株式会社テック長沢</span></div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-1">株式会社カシックス</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-2">株式会社創風システム</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-3">株式会社阿部建設</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-4">株式会社竹内電設</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-1">株式会社ケネックス</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-2">株式会社ブルボン</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-3">株式会社イシザカ</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-4">シモダ産業株式会社</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-1">株式会社宮田才吉商店</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-2">有限会社若和工業</div>
-      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-3">株式会社With You</div>
+      <div class="sponsor-logo sponsor-special fade-in"><span class="sponsor-label">特別協賛・会場提供</span><img src="sponsors/technagasawa.png" alt="株式会社テック長沢" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-1"><img src="sponsors/kasix.png" alt="株式会社カシックス" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-2"><img src="sponsors/sofu.png" alt="株式会社創風システム" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-3"><img src="sponsors/abe.png" alt="株式会社阿部建設" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-4"><img src="sponsors/takeuchi.png" alt="株式会社竹内電設" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-1"><img src="sponsors/kenex.png" alt="株式会社ケネックス" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-2"><img src="sponsors/bourbon.png" alt="株式会社ブルボン" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-3"><img src="sponsors/ishizaka.png" alt="株式会社イシザカ" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-4"><img src="sponsors/shimoda.png" alt="シモダ産業株式会社" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-1"><img src="sponsors/miyata.png" alt="株式会社宮田才吉商店" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-2"><img src="sponsors/wakawa.png" alt="有限会社若和工業" loading="lazy" /></div>
+      <div class="sponsor-logo fade-in fade-in-delay-3"><img src="sponsors/withyou.png" alt="株式会社With You" loading="lazy" /></div>
     </div>
     <p class="fade-in" style="text-align:center;margin-top:14px;font-size:0.82rem;color:var(--text-muted);">第四弾（2026年12月19日）にご協賛いただいている企業の皆さま（順不同）</p>
     <div class="sponsor-cta fade-in">
