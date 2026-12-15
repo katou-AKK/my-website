@@ -1156,6 +1156,33 @@
     @media (max-width: 900px)
     @media (max-width: 900px) { .event-grid { grid-template-columns:1fr; } }
     @media (max-width: 480px) { .event-box { padding:22px; } .event-dl { grid-template-columns:5.5em 1fr; } }
+
+    /* ===== ギミック：対戦ゲーム風HUD ===== */
+    .hud { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:6px 0 9px; }
+    .hud-side { display:flex; flex-direction:column; gap:3px; min-width:0; }
+    .hud-side.right { align-items:flex-end; }
+    .hud-short { display:none; }
+    .hud-name { font-size:0.68rem; font-weight:900; letter-spacing:0.04em; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    .hud-bar { position:relative; width:100%; height:12px; background:#2a0000; border:2px solid #f0f0f0; transform:skewX(-18deg); overflow:hidden; }
+    .hud-side.right .hud-bar { transform:skewX(18deg); }
+    .hud-dmg, .hud-hp { position:absolute; top:0; bottom:0; right:0; }
+    .hud-dmg { background:#ff2a2a; transition:width .9s ease .35s; }
+    .hud-hp { background:linear-gradient(#ffe36a,#f5b300); transition:width .15s linear; }
+    .hud-side.right .hud-hp { left:0; right:auto; width:100%; background:linear-gradient(#7dffb0,#16c46b); }
+    .hud-hit .hud-hp { background:#fff; }
+    .hud-timer { min-width:54px; text-align:center; font-weight:900; font-size:1.45rem; line-height:1; font-variant-numeric:tabular-nums; color:#fff; padding:3px 8px; border:2px solid #f0f0f0; background:#000; }
+    .hud-timer small { display:block; font-size:0.55rem; color:var(--text-secondary); margin-top:2px; letter-spacing:0.05em; }
+    .ko { position:fixed; inset:0; z-index:300; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; opacity:0; }
+    .ko.show { animation:koFlash 2.2s ease forwards; }
+    .ko b { font-size:clamp(5rem,18vw,12rem); font-weight:900; font-style:italic; color:#ffd200; -webkit-text-stroke:4px #b30000; letter-spacing:0.02em; line-height:1; }
+    .ko span { margin-top:10px; font-size:clamp(1rem,3vw,1.5rem); font-weight:900; color:#fff; background:#000; padding:6px 16px; }
+    @keyframes koFlash { 0%{opacity:0; transform:scale(1.6);} 12%{opacity:1; transform:scale(1);} 80%{opacity:1;} 100%{opacity:0;} }
+    .countdown { margin:22px auto 0; display:inline-flex; align-items:baseline; gap:10px; padding:10px 18px; background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.2); border-radius:6px; }
+    .countdown-label { font-size:0.85rem; color:var(--text-secondary); font-weight:700; }
+    .countdown-num { font-size:1.7rem; font-weight:900; font-variant-numeric:tabular-nums; color:#fff; letter-spacing:0.02em; }
+    .countdown-num em { font-style:normal; font-size:0.9rem; color:var(--accent-start); margin:0 4px 0 2px; }
+    @media (max-width: 700px) { .hud { gap:8px; padding:4px 0 7px; } .hud-name { font-size:0.6rem; } .hud-long { display:none; } .hud-short { display:inline; } .hud-timer { font-size:1.15rem; min-width:44px; } }
+    @media (prefers-reduced-motion: reduce) { .ko.show { animation:none; opacity:1; transition:opacity .3s; } .hud-dmg, .hud-hp { transition:none; } }
   </style>
 </head>
 <body>
@@ -1174,7 +1201,19 @@
       <i class="fa-solid fa-bars"></i>
     </button>
   </div>
+  <div class="hud" aria-hidden="true">
+    <div class="hud-side">
+      <span class="hud-name"><span class="hud-long">工場の古いイメージ（きつい・汚い・危険）</span><span class="hud-short">工場の古いイメージ</span></span>
+      <div class="hud-bar"><div class="hud-dmg" id="hudDmg" style="width:100%"></div><div class="hud-hp" id="hudHp" style="width:100%"></div></div>
+    </div>
+    <div class="hud-timer" id="hudTimer">--<small>開幕まで</small></div>
+    <div class="hud-side right">
+      <span class="hud-name">学生プレイヤー</span>
+      <div class="hud-bar"><div class="hud-hp"></div></div>
+    </div>
+  </div>
 </nav>
+<div class="ko" id="ko" aria-hidden="true"><b>K.O.</b><span>工場の古いイメージを撃破！</span></div>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#event" onclick="closeMobileMenu()">第四弾 開催概要</a>
   <a href="#about" onclick="closeMobileMenu()">大会について</a>
@@ -1200,7 +1239,8 @@
         <span class="hero-event-chip"><i class="fa-solid fa-location-dot"></i>テック長沢 本社工場（柏崎市）</span>
         <span class="hero-event-chip"><i class="fa-solid fa-yen-sign"></i>参加費無料</span>
       </div>
-      <p class="hero-deadline"><i class="fa-solid fa-bell"></i>&nbsp;エントリー受付を 12月17日（木）まで延長中！</p>
+      <div><div class="countdown" role="timer" aria-live="off"><span class="countdown-label">開幕まで</span><span class="countdown-num" id="cdMain">--</span></div></div>
+      <p class="hero-deadline"><i class="fa-solid fa-bell"></i>&nbsp;エントリー受付は 12月17日（木）まで延長中！<span id="cdEntry"></span></p>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLScwQ703xOYjrpP4kE-cE36W1ZPqHU5iJw91iA5cywfEC2JdbA/viewform" target="_blank" rel="noopener" class="btn-entry">
       <i class="fa-solid fa-arrow-right"></i>エントリーはこちら
     </a>
@@ -1475,6 +1515,54 @@
       navEl.style.borderBottomColor = 'var(--border-color)';
     }
   }, { passive: true });
+
+  // ===== ギミック =====
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EVENT_START = new Date('2026-12-19T13:00:00+09:00');
+  const ENTRY_END = new Date('2026-12-17T23:59:59+09:00');
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const now = new Date();
+    const diff = EVENT_START - now;
+    const main = document.getElementById('cdMain');
+    const timer = document.getElementById('hudTimer');
+    if (diff > 0) {
+      const d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+      main.innerHTML = d + '<em>日</em>' + pad(h) + '<em>時間</em>' + pad(m) + '<em>分</em>' + pad(s) + '<em>秒</em>';
+      timer.innerHTML = (d > 0 ? pad(d) : pad(h)) + '<small>' + (d > 0 ? '開幕まで(日)' : '開幕まで(時間)') + '</small>';
+    } else {
+      main.textContent = '開催中！';
+      timer.innerHTML = 'GO<small>開催中</small>';
+    }
+    const e = ENTRY_END - now, ce = document.getElementById('cdEntry');
+    if (e > 0) {
+      const d = Math.floor(e / 86400000), h = Math.floor(e / 3600000) % 24;
+      ce.textContent = '（締切まであと' + (d > 0 ? d + '日' : '') + h + '時間）';
+    } else { ce.textContent = ''; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // スクロールすると「工場の古いイメージ」の体力が減る
+  const hp = document.getElementById('hudHp'), dmg = document.getElementById('hudDmg');
+  const hudBar = hp.parentElement, ko = document.getElementById('ko');
+  let koDone = false, lastPct = 100;
+  function onScrollHud() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const prog = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    const pct = Math.max(0, 100 - prog * 100);
+    hp.style.width = pct + '%';
+    dmg.style.width = pct + '%';
+    if (pct < lastPct - 4) { hudBar.classList.add('hud-hit'); setTimeout(() => hudBar.classList.remove('hud-hit'), 90); lastPct = pct; }
+    if (pct > lastPct) lastPct = pct;
+    if (!koDone && prog > 0.985) {
+      koDone = true;
+      ko.classList.add('show');
+      setTimeout(() => { if (reduceMotion) ko.classList.remove('show'); }, 1600);
+    }
+  }
+  window.addEventListener('scroll', onScrollHud, { passive: true });
+  onScrollHud();
+
 </script>
 </body>
 </html>
