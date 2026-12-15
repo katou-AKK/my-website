@@ -1114,6 +1114,40 @@
       tbody tr.rank-small .point-badge { font-size: 0.68rem; padding: 2px 8px; }
       tbody tr.rank-small .finalist-badge { font-size: 0.52rem; padding: 2px 5px; margin-left: 0; }
     }
+
+    /* ===== 第四弾 開催概要 ===== */
+    #event { padding: 100px 0; background: var(--bg-secondary); }
+    .event-hero-info { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:28px; }
+    .hero-event-chip { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid rgba(255,107,0,0.4); border-radius:999px; font-size:0.9rem; font-weight:700; color:var(--text-primary); background:rgba(255,107,0,0.08); }
+    .hero-event-chip i { color:var(--accent-start); }
+    .hero-deadline { margin-top:18px; font-size:0.9rem; color:#ffd27a; font-weight:700; }
+    .event-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:8px; }
+    .event-box { background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:30px; }
+    .event-box h3 { font-size:1.05rem; font-weight:900; margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+    .event-box h3 i { color:var(--accent-start); }
+    .event-dl { display:grid; grid-template-columns:7em 1fr; gap:12px 16px; font-size:0.92rem; }
+    .event-dl dt { color:var(--text-muted); font-weight:700; }
+    .event-dl dd { color:var(--text-primary); margin:0; }
+    .timeline { list-style:none; padding:0; margin:0; }
+    .timeline li { display:grid; grid-template-columns:4.2em 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--border-color); font-size:0.92rem; }
+    .timeline li:last-child { border-bottom:none; }
+    .timeline .t { font-weight:900; color:var(--accent-start); font-variant-numeric:tabular-nums; }
+    .prize-list { display:flex; flex-direction:column; gap:12px; }
+    .prize-row { display:flex; align-items:center; gap:14px; padding:12px 14px; background:var(--bg-secondary); border-radius:10px; }
+    .prize-rank { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0; background:#333; }
+    .prize-rank.r1 { background:linear-gradient(135deg,#ffd700,#ff9d00); color:#000; }
+    .prize-rank.r2 { background:linear-gradient(135deg,#e0e0e0,#9a9a9a); color:#000; }
+    .prize-rank.r3 { background:linear-gradient(135deg,#d9905a,#8a4b1f); color:#fff; }
+    .prize-name { font-weight:700; font-size:0.95rem; }
+    .prize-note { font-size:0.8rem; color:var(--text-secondary); margin-top:2px; }
+    .event-note { margin-top:16px; font-size:0.82rem; color:var(--text-secondary); line-height:1.8; }
+    .event-cta { text-align:center; margin-top:40px; }
+    .event-cta p { margin-bottom:18px; color:#ffd27a; font-weight:700; }
+    .sponsor-special { grid-column:1 / -1; font-size:1.05rem; color:var(--text-primary); border-color:rgba(255,107,0,0.5); }
+    .sponsor-slot.sponsor-name { text-transform:none; letter-spacing:0.02em; color:var(--text-primary); font-weight:700; font-size:0.92rem; text-align:center; line-height:1.5; padding:0 10px; }
+    .sponsor-label { font-size:0.7rem; color:var(--accent-start); letter-spacing:0.1em; display:block; margin-bottom:4px; }
+    @media (max-width: 900px) { .event-grid { grid-template-columns:1fr; } }
+    @media (max-width: 480px) { .event-box { padding:22px; } .event-dl { grid-template-columns:5.5em 1fr; } }
   </style>
 </head>
 <body>
@@ -1123,7 +1157,8 @@
   <div class="nav-inner">
     <div class="nav-logo">工場のアソビカタ 2026</div>
     <ul class="nav-links">
-      <li><a href="#about">大会について</a></li>
+      <li><a href="#event">第四弾</a></li>
+        <li><a href="#about">大会について</a></li>
       <li><a href="#schedule">スケジュール</a></li>
       <li><a href="#ranking">ランキング</a></li>
       <li><a href="#sponsor">スポンサー</a></li>
@@ -1135,6 +1170,7 @@
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
+  <a href="#event" onclick="closeMobileMenu()">第四弾 開催概要</a>
   <a href="#about" onclick="closeMobileMenu()">大会について</a>
   <a href="#schedule" onclick="closeMobileMenu()">スケジュール</a>
   <a href="#points" onclick="closeMobileMenu()">ポイントシステム</a>
@@ -1156,13 +1192,85 @@
     <p class="hero-catchcopy">
       <span>「戦えば、工場が見えてくる。」</span>
     </p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdcohAUUZzN9wyhRKC7FWl7DguJbeTR9EqiPSEg_9adNbZCSw/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn-entry">
+      <div class="event-hero-info">
+        <span class="hero-event-chip"><i class="fa-solid fa-calendar"></i>第四弾 2026年12月19日（土）</span>
+        <span class="hero-event-chip"><i class="fa-solid fa-location-dot"></i>テック長沢 本社工場（柏崎市）</span>
+        <span class="hero-event-chip"><i class="fa-solid fa-yen-sign"></i>参加費無料</span>
+      </div>
+      <p class="hero-deadline"><i class="fa-solid fa-bell"></i>&nbsp;エントリー受付を 12月17日（木）まで延長中！</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScwQ703xOYjrpP4kE-cE36W1ZPqHU5iJw91iA5cywfEC2JdbA/viewform" target="_blank" rel="noopener" class="btn-entry">
       <i class="fa-solid fa-arrow-right"></i>エントリーはこちら
     </a>
   </div>
   <div class="hero-scroll">
     <span>SCROLL</span>
     <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- EVENT (第四弾) -->
+<section id="event">
+  <div class="container">
+    <p class="section-label fade-in">Next Event</p>
+    <h2 class="section-title fade-in">第四弾 開催概要</h2>
+    <div class="section-divider fade-in"></div>
+
+    <div class="event-grid">
+      <div class="event-box fade-in">
+        <h3><i class="fa-solid fa-circle-info"></i>開催概要</h3>
+        <dl class="event-dl">
+          <dt>日時</dt><dd>2026年12月19日（土）<br />12:30開場／13:00開始／20:00終了予定</dd>
+          <dt>会場</dt><dd>株式会社テック長沢 本社工場（新潟県柏崎市）</dd>
+          <dt>使用タイトル</dt><dd>ストリートファイター6</dd>
+          <dt>参加対象</dt><dd>中学生以上の学生（中学・高校・高専・専門学校・大学・大学院）</dd>
+          <dt>参加費</dt><dd>無料</dd>
+          <dt>観戦</dt><dd>観戦のみのご来場も大歓迎です</dd>
+          <dt>エントリー</dt><dd><strong style="color:#ffd27a;">12月17日（木）まで受付延長中</strong></dd>
+        </dl>
+      </div>
+
+      <div class="event-box fade-in fade-in-delay-1">
+        <h3><i class="fa-solid fa-clock"></i>当日のタイムスケジュール</h3>
+        <ul class="timeline">
+          <li><span class="t">12:30</span><span>開場・受付</span></li>
+          <li><span class="t">13:00</span><span>開会式</span></li>
+          <li><span class="t">13:10</span><span>スポンサープレゼン・工場見学・ルール説明</span></li>
+          <li><span class="t">14:00</span><span>予選</span></li>
+          <li><span class="t">18:00</span><span>決勝</span></li>
+          <li><span class="t">18:30</span><span>表彰式・閉会式</span></li>
+          <li><span class="t">19:00</span><span>フリー対戦</span></li>
+          <li><span class="t">20:00</span><span>終了</span></li>
+        </ul>
+        <p class="event-note">※進行状況により時間が前後する場合があります。</p>
+      </div>
+
+      <div class="event-box fade-in">
+        <h3><i class="fa-solid fa-gift"></i>景品</h3>
+        <div class="prize-list">
+          <div class="prize-row"><div class="prize-rank r1">1位</div><div><div class="prize-name">SONY INZONE Buds</div><div class="prize-note">ゲーミングワイヤレスイヤホン</div></div></div>
+          <div class="prize-row"><div class="prize-rank r2">2位</div><div><div class="prize-name">モンスターエナジー 24本</div><div class="prize-note">355ml缶 × 24本</div></div></div>
+          <div class="prize-row"><div class="prize-rank r3">3位</div><div><div class="prize-name">モニターアーム</div><div class="prize-note">シングルモニター用</div></div></div>
+          <div class="prize-row"><div class="prize-rank">4位</div><div><div class="prize-name">CIO 急速充電器</div><div class="prize-note">SMARTCOBY Ex02</div></div></div>
+        </div>
+        <p class="event-note">参加者全員に参加賞（ブルボン プチシリーズ）をご用意しています。</p>
+      </div>
+
+      <div class="event-box fade-in fade-in-delay-1">
+        <h3><i class="fa-solid fa-children"></i>ぷよぷよ体験コーナー</h3>
+        <p style="font-size:0.92rem;line-height:1.9;color:var(--text-primary);">
+          会場では「ぷよぷよeスポーツ」の体験コーナーも開催！<br />
+          小学生から遊べて、途中で8人ほどのミニトーナメントも予定しています。
+        </p>
+        <p class="event-note">※小学生以上が対象です。小学生は保護者の方とご一緒にご来場ください。</p>
+      </div>
+    </div>
+
+    <div class="event-cta fade-in">
+      <p>エントリー受付は 12月17日（木）まで！</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScwQ703xOYjrpP4kE-cE36W1ZPqHU5iJw91iA5cywfEC2JdbA/viewform" target="_blank" rel="noopener" class="btn-entry">
+        <i class="fa-solid fa-arrow-right"></i>第四弾にエントリーする
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1184,7 +1292,7 @@
         <div class="info-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
         <div>
           <div class="info-card-label">対象</div>
-          <div class="info-card-value">高校生・高専生・専門学生・大学生・大学院生</div>
+          <div class="info-card-value">中学生以上の学生（中学〜大学院）</div>
         </div>
       </div>
       <div class="info-card fade-in fade-in-delay-3">
@@ -1387,7 +1495,7 @@
               <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff9d00);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.85rem;flex-shrink:0;color:#000;">F</div>
               <div>
                 <div style="font-size:0.92rem;font-weight:700;color:var(--text-primary);margin-bottom:3px;">上位16名が柏崎決勝大会へ</div>
-                <div style="font-size:0.8rem;color:var(--text-secondary);">2026年11月 — 新潟一のファイターが決まる</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">2026年12月 — 新潟一のファイターが決まる</div>
               </div>
             </div>
           </div>
@@ -1545,15 +1653,20 @@
     <h2 class="section-title fade-in">スポンサー一覧</h2>
     <div class="section-divider fade-in"></div>
     <div class="sponsor-grid">
-      <div class="sponsor-slot fade-in fade-in-delay-1"><i class="fa-regular fa-image"></i>SPONSOR</div>
-      <div class="sponsor-slot fade-in fade-in-delay-2"><i class="fa-regular fa-image"></i>SPONSOR</div>
-      <div class="sponsor-slot fade-in fade-in-delay-3"><i class="fa-regular fa-image"></i>SPONSOR</div>
-      <div class="sponsor-slot fade-in fade-in-delay-4"><i class="fa-regular fa-image"></i>SPONSOR</div>
-      <div class="sponsor-slot fade-in fade-in-delay-1"><i class="fa-regular fa-image"></i>SPONSOR</div>
-      <div class="sponsor-slot fade-in fade-in-delay-2"><i class="fa-regular fa-image"></i>SPONSOR</div>
-      <div class="sponsor-slot fade-in fade-in-delay-3"><i class="fa-regular fa-image"></i>SPONSOR</div>
-      <div class="sponsor-slot fade-in fade-in-delay-4"><i class="fa-regular fa-image"></i>SPONSOR</div>
+      <div class="sponsor-slot sponsor-name sponsor-special fade-in"><span><span class="sponsor-label">特別協賛・会場提供</span>株式会社テック長沢</span></div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-1">株式会社カシックス</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-2">株式会社創風システム</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-3">株式会社阿部建設</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-4">株式会社竹内電設</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-1">株式会社ケネックス</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-2">株式会社ブルボン</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-3">株式会社イシザカ</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-4">シモダ産業株式会社</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-1">株式会社宮田才吉商店</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-2">有限会社若和工業</div>
+      <div class="sponsor-slot sponsor-name fade-in fade-in-delay-3">株式会社With You</div>
     </div>
+    <p class="fade-in" style="text-align:center;margin-top:14px;font-size:0.82rem;color:var(--text-muted);">第四弾（2026年12月19日）にご協賛いただいている企業の皆さま（順不同）</p>
     <div class="sponsor-cta fade-in">
       <h3>スポンサーを募集中です</h3>
       <p>新潟の学生と企業をつなぐeスポーツイベントへのご支援をお待ちしています。<br />詳細はお問い合わせください。</p>
@@ -1613,6 +1726,7 @@
     <div class="footer-logo">工場のアソビカタ 新潟県学生eスポーツ大会 2026年リーグ</div>
     <p style="margin-top:10px;">&copy; 2026 工場のアソビカタ実行委員会. All rights reserved.</p>
     <p style="margin-top:6px;">Street Fighter 6 is a trademark of Capcom Co., Ltd.</p>
+    <p style="margin-top:6px;">©SEGA</p>
   </div>
 </footer>
 
