@@ -1155,9 +1155,9 @@
     .sponsor-logo.sponsor-special img { max-height:150px; max-width:min(820px,94%); }
     .sponsor-logo .sponsor-label { color:#cc4a00; }
     @media (max-width: 480px) { .sponsor-logo { height:90px; padding:10px; } .sponsor-logo img { max-height:62px; } .sponsor-logo.sponsor-special { height:150px; } .sponsor-logo.sponsor-special img { max-height:96px; } }
-    @media (max-width: 900px)
+    .event-grid > * { min-width:0; }
     @media (max-width: 900px) { .event-grid { grid-template-columns:1fr; } }
-    @media (max-width: 480px) { .event-box { padding:22px; } .event-dl { grid-template-columns:5.5em 1fr; } }
+    @media (max-width: 480px) { .event-box { padding:22px; } .event-dl { grid-template-columns:auto 1fr; gap:10px 14px; } .event-dl dt { white-space:nowrap; } }
 
     /* ===== ギミック：対戦ゲーム風HUD ===== */
     .hud { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:6px 0 9px; }
