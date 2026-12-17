@@ -1214,6 +1214,19 @@
     .countdown-num em { font-style:normal; font-size:0.9rem; color:var(--accent-start); margin:0 4px 0 2px; }
     @media (max-width: 700px) { .hud { gap:8px; padding:4px 0 7px; } .hud-name { font-size:0.6rem; } .hud-long { display:none; } .hud-short { display:inline; } .hud-timer { font-size:1.15rem; min-width:44px; } }
     @media (prefers-reduced-motion: reduce) { .ko.show, .ko.show * { animation-duration:.01s !important; animation-delay:0s !important; } .ko.show .ko-word span { opacity:1; transform:none; } .ko.show .ko-band { transform:skewX(-14deg); } .ko.show .ko-sub, .ko.show .ko-dim { opacity:1; } .hud-dmg, .hud-hp { transition:none; } }
+
+    /* COMMITTEE */
+    #committee { background: var(--bg-secondary); }
+    .committee-lead { text-align:left; color:var(--text-secondary, #aaa); font-size:0.92rem; line-height:1.9; margin-bottom:36px; }
+    .committee-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; max-width:1040px; }
+    .committee-card { background:var(--bg-card); border:1px solid var(--border-color); border-top:3px solid var(--accent-start); border-radius:6px; padding:22px 20px 20px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+    .committee-logo { height:150px; width:100%; display:flex; align-items:center; justify-content:center; }
+    .committee-logo img { max-height:150px; max-width:100%; object-fit:contain; border-radius:4px; }
+    .committee-logo .committee-wordmark { font-weight:900; font-size:1.7rem; line-height:1.25; text-align:center; letter-spacing:0.02em; color:#fff; }
+    .committee-logo .committee-wordmark span { display:block; font-size:1rem; font-weight:700; color:var(--accent-start); margin-top:4px; }
+    .committee-univ { font-size:0.8rem; color:var(--text-muted); text-align:center; }
+    .committee-name { font-size:1.02rem; font-weight:700; color:#fff; text-align:center; margin-top:-10px; }
+    @media (max-width: 760px) { .committee-grid { grid-template-columns:1fr; max-width:420px; } .committee-logo { height:130px; } .committee-logo img { max-height:130px; } }
   </style>
 </head>
 <body>
@@ -1226,6 +1239,7 @@
       <li><a href="#event">第四弾</a></li>
         <li><a href="#about">大会について</a></li>
       <li><a href="#sponsor">スポンサー</a></li>
+      <li><a href="#committee">実行委員会</a></li>
       <li><a href="#contact">お問い合わせ</a></li>
     </ul>
     <button class="hamburger" id="hamburgerBtn" aria-label="メニュー">
@@ -1254,6 +1268,7 @@
   <a href="#event" onclick="closeMobileMenu()">第四弾 開催概要</a>
   <a href="#about" onclick="closeMobileMenu()">大会について</a>
   <a href="#sponsor" onclick="closeMobileMenu()">スポンサー</a>
+  <a href="#committee" onclick="closeMobileMenu()">実行委員会</a>
   <a href="#contact" onclick="closeMobileMenu()">お問い合わせ</a>
 </div>
 
@@ -1462,6 +1477,33 @@
       <h3>スポンサーを募集中です</h3>
       <p>新潟の学生と企業をつなぐeスポーツイベントへのご支援をお待ちしています。<br />詳細はお問い合わせください。</p>
       <a href="#contact" class="btn-sponsor">スポンサーについて問い合わせる</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITTEE -->
+<section id="committee">
+  <div class="container">
+    <p class="section-label fade-in">Organizer</p>
+    <h2 class="section-title fade-in">工場のアソビカタ実行委員会</h2>
+    <div class="section-divider fade-in"></div>
+    <p class="committee-lead fade-in">県内3大学のeスポーツサークルが実行委員として、大会の企画・運営に参加しています。</p>
+    <div class="committee-grid">
+      <div class="committee-card fade-in">
+        <div class="committee-logo"><img src="committee/baikoro.jpg" alt="新潟大学 格ゲーサークル ばいころ！のロゴ" loading="lazy" /></div>
+        <p class="committee-univ">新潟大学</p>
+        <p class="committee-name">ばいころ</p>
+      </div>
+      <div class="committee-card fade-in fade-in-delay-1">
+        <div class="committee-logo"><p class="committee-wordmark">三条市立大学<span>e-Sports</span></p></div>
+        <p class="committee-univ">三条市立大学</p>
+        <p class="committee-name">三条市立大学e-Sports</p>
+      </div>
+      <div class="committee-card fade-in fade-in-delay-2">
+        <div class="committee-logo"><img src="committee/nute.jpg" alt="長岡技術科学大学 NUTeのロゴ" loading="lazy" /></div>
+        <p class="committee-univ">長岡技術科学大学</p>
+        <p class="committee-name">NUTe</p>
+      </div>
     </div>
   </div>
 </section>
