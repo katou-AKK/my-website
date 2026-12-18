@@ -1227,6 +1227,14 @@
     .committee-univ { font-size:0.8rem; color:var(--text-muted); text-align:center; }
     .committee-name { font-size:1.02rem; font-weight:700; color:#fff; text-align:center; margin-top:-10px; }
     @media (max-width: 760px) { .committee-grid { grid-template-columns:1fr; max-width:420px; } .committee-logo { height:130px; } .committee-logo img { max-height:130px; } }
+
+    /* TOURNAMENT */
+    .bracket-lead { color:var(--text-secondary, #aaa); font-size:0.92rem; line-height:1.9; margin-bottom:24px; }
+    .bracket-frame { width:100%; height:640px; border:1px solid var(--border-color); border-radius:6px; overflow:hidden; background:#fff; }
+    .bracket-frame iframe { width:100%; height:100%; border:0; display:block; }
+    .bracket-link { display:inline-block; margin-top:18px; padding:12px 22px; border:1px solid var(--accent-start); border-radius:4px; color:#fff; font-weight:700; text-decoration:none; }
+    .bracket-link:hover, .bracket-link:focus-visible { background:var(--accent-start); }
+    @media (max-width: 600px) { .bracket-frame { height:520px; } }
   </style>
 </head>
 <body>
@@ -1237,6 +1245,7 @@
     <div class="nav-logo">工場のアソビカタ 第四弾</div>
     <ul class="nav-links">
       <li><a href="#event">第四弾</a></li>
+      <li><a href="#tournament">トーナメント表</a></li>
         <li><a href="#about">大会について</a></li>
       <li><a href="#sponsor">スポンサー</a></li>
       <li><a href="#committee">実行委員会</a></li>
@@ -1266,6 +1275,7 @@
 </div>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#event" onclick="closeMobileMenu()">第四弾 開催概要</a>
+  <a href="#tournament" onclick="closeMobileMenu()">トーナメント表</a>
   <a href="#about" onclick="closeMobileMenu()">大会について</a>
   <a href="#sponsor" onclick="closeMobileMenu()">スポンサー</a>
   <a href="#committee" onclick="closeMobileMenu()">実行委員会</a>
@@ -1380,6 +1390,20 @@
         <i class="fa-solid fa-arrow-right"></i>第四弾にエントリーする
       </a>
     </div>
+  </div>
+</section>
+
+<!-- TOURNAMENT -->
+<section id="tournament">
+  <div class="container">
+    <p class="section-label fade-in">Tournament</p>
+    <h2 class="section-title fade-in">トーナメント表</h2>
+    <div class="section-divider fade-in"></div>
+    <p class="bracket-lead fade-in">ストリートファイター6 ダブルエリミネーション。大会当日は試合結果に合わせてリアルタイムで更新されます。</p>
+    <div class="bracket-frame fade-in">
+      <iframe src="https://challonge.com/42u4hyhe/module" title="工場のアソビカタ#4 トーナメント表（Challonge）" loading="lazy" allowtransparency="true"></iframe>
+    </div>
+    <a class="bracket-link fade-in" href="https://challonge.com/ja/42u4hyhe" target="_blank" rel="noopener">Challongeで大きく見る</a>
   </div>
 </section>
 
